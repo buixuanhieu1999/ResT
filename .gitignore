@@ -6,3 +6,4 @@ __pycache__/
 datamining/data/
 datamining/weka/classes/
 datamining/weka/results/
+datamining/weka/results_single/

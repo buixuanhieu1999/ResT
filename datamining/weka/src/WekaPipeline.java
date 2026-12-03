@@ -57,7 +57,9 @@ import weka.filters.unsupervised.attribute.Remove;
 public class WekaPipeline {
 
     static final String FOLD_ATTRIBUTE = "writer_fold";
-    static final String[] SIZE_ATTRIBUTES = {"d_height_px", "d_width_px", "d_ink_area_px"};
+    // Pair files use the d_ names; the single-image bias-check files use the plain ones.
+    static final String[] SIZE_ATTRIBUTES = {"d_height_px", "d_width_px", "d_ink_area_px",
+            "height_px", "width_px", "ink_area_px"};
     static final String[] DEFAULT_ALGORITHMS = {"DECISIONTREE", "RANDOMFOREST", "SVM", "NAIVEBAYES"};
     static final String POSITIVE_CLASS = "genuine";
 

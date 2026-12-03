@@ -50,3 +50,15 @@ The whole run takes roughly 10 minutes per feature set on an 8-core CPU; results
 ### Known dataset bias
 
 Forged signatures in this copy are on average larger than genuine ones (476 vs 345 px tall). Size differences alone separate about 69% of training pairs, which is likely a collection/scanning artifact rather than handwriting. Results are therefore reported both with all features and with `--drop-size`.
+
+### Single-image bias check
+
+`single_image_arff.py` writes one row per image (no reference signature) to `data/gpds_images*.arff`, with the same writer folds and ResT split, and prints how well each geometry feature separates genuine from forged on its own. Real verification needs a reference, so accuracy well above the 55.6% majority baseline here means the images themselves carry collection artifacts.
+
+```bash
+python datamining/single_image_arff.py
+cd datamining/weka
+java -cp "lib/*;classes" WekaPipeline --data ../data/gpds_images.arff \
+     --train ../data/gpds_images_train.arff --test ../data/gpds_images_test.arff \
+     --out results_single [--drop-size]
+```
